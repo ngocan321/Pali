@@ -22,3 +22,5 @@ SOFTWARE.
 
 This license covers the code in js/, css/ and tools/ written for this project.
 Files in vendor/ keep their own licenses (see the LICENSE file next to each).
+The fadeInUp keyframes in css/style.css are copied from Animate.css 4.1.1
+(https://github.com/animate-css/animate.css), MIT License, Copyright (c) 2020 Daniel Eden.

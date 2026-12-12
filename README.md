@@ -30,7 +30,7 @@ Các script trong `tools/` dựng `data/library.json` và `data/i18n/quotes.js` 
 - Bản đồ: [Leaflet](https://leafletjs.com) (BSD-2), tải từ jsDelivr.
 - Sông ngòi: [Natural Earth](https://www.naturalearthdata.com) (phạm vi công cộng).
 - Nền địa hình: NASA Blue Marble qua GIBS.
-- Giọt mực: [sumi](https://github.com/tengubyte/sumi) của TenguByte (MIT).
+- Chữ mở đầu hiện lên: hiệu ứng fadeInUp chép từ [Animate.css](https://github.com/animate-css/animate.css) 4.1.1 (MIT, © Daniel Eden).
 - Nhiễu simplex: webgl-noise (MIT).
 - Phông chữ: EB Garamond và Noto Sans Brahmi (OFL).
 

@@ -1,7 +1,7 @@
 'use strict';
 /*
  * app.js — dựng 4 phần của trang:
- *   I.   Mở đầu: giọt mực xanh rơi vào nước (sumi InkDrop), câu mở đầu hiện dần.
+ *   I.   Mở đầu: câu mở đầu hiện lên (fadeInUp của Animate.css, chỉ bằng CSS).
  *   II.  Bản đồ (Leaflet) + sông ngòi (Natural Earth) + thanh trượt thời gian, mỗi nấc một năm.
  *   III. Băng chuyền "những điều thường bị hiểu nhầm" (cuộn ngang gốc của trình duyệt, vuốt được),
  *        tự chuyển sau 6 giây, bấm "Xem nguồn" mới hiện giải thích.
@@ -44,29 +44,6 @@
     chip.title = T('kind.' + k, KIND_VI[k] || '');
     return chip;
   };
-
-  // ===========================================================================
-  // I. MỞ ĐẦU
-  // ===========================================================================
-  const heroInk = document.getElementById('hero-ink');
-  if (heroInk && window.SumiInk) {
-    // Mọi thông số để mặc định của sumi (một giọt ở [0.5, 0.1], swirl 0.6, seed 1); chỉ đổi màu mực.
-    window.SumiInk.dropInk(heroInk, { color: '#14301F' });
-    // InkDrop của sumi không có lựa chọn cho mực tan, nó dừng ở khung cuối. Cách sumi tự làm mực biến mất
-    // (InkFlick, src/core/flick.ts): mực giữ yên fadeAfter = 1,4 s rồi nhạt dần đều trong FADE = 0,8 s.
-    // Áp đúng như vậy sau khi giọt đã lắng: giọt mặc định rơi ở giây 0, lắng sau 4,5 s (DROP_SECONDS).
-    // Quan sát cùng vùng nhìn với onceInView của sumi để đếm giờ từ đúng lúc mực bắt đầu rơi.
-    const INK_SETTLE = 4.5, INK_HOLD = 1.4;
-    const inkObs = new IntersectionObserver((entries) => {
-      if (!entries.some((en) => en.isIntersecting)) return;
-      inkObs.disconnect();
-      setTimeout(() => heroInk.classList.add('tan'), (INK_SETTLE + INK_HOLD) * 1000);
-    }, { rootMargin: '0px 0px -15% 0px' });
-    inkObs.observe(heroInk);
-    heroInk.addEventListener('transitionend', (e) => {
-      if (e.propertyName === 'opacity' && heroInk.classList.contains('tan')) heroInk.style.visibility = 'hidden';
-    });
-  }
 
   // ===========================================================================
   // II. BẢN ĐỒ + DÒNG THỜI GIAN

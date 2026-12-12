@@ -91,22 +91,10 @@ main, .site-foot { position: relative; z-index: 1; }
 .hero {
   position: relative;
   min-height: 100vh; min-height: 100svh;
-  display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
-  padding: 0 24px 12vh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 56px 24px 12vh;
   overflow: hidden;
 }
-.hero-ink {
-  /* bắt đầu ngay dưới thanh điều hướng (56px) */
-  position: absolute; left: 50%; top: 56px;
-  width: min(760px, 100%); height: calc(74% - 56px);
-  transform: translateX(-50%);
-  pointer-events: none;
-  /* mực biến mất theo cách của sumi (InkFlick): nhạt dần đều trong 0,8 s */
-  transition: opacity .8s linear;
-}
-.hero-ink.tan { opacity: 0; }
-/* giảm chuyển động: như Fude của sumi, mực biến mất một lần, không nhạt dần */
-@media (prefers-reduced-motion: reduce) { .hero-ink { transition: none; } }
 .hero-text { position: relative; max-width: 900px; text-align: center; }
 .hero-quote {
   margin: 0;
@@ -114,11 +102,31 @@ main, .site-foot { position: relative; z-index: 1; }
   font-size: clamp(26px, 3.9vw, 46px); line-height: 1.32;
   color: var(--ink);
   text-shadow: 0 0 18px var(--paper), 0 0 6px var(--paper);
-  opacity: 0; transform: translateY(14px);
-  animation: hien-chu 2.4s cubic-bezier(.2,.7,.2,1) 2.2s forwards;
+  /* hiện lên: lớp .animated + .fadeInUp của Animate.css 4.1.1 (MIT), --animate-duration mặc định 1s */
+  animation-name: fadeInUp;
+  animation-duration: 1s;
+  animation-fill-mode: both;
 }
-@keyframes hien-chu { to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .hero-quote { animation: none; opacity: 1; transform: none; } }
+/* chép nguyên từ animate.css/source/fading_entrances/fadeInUp.css */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 100%, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+/* chép từ animate.css/source/_base.css */
+@media print, (prefers-reduced-motion: reduce) {
+  .hero-quote {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
 
 .scroll-cue {
   position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%);
@@ -484,11 +492,22 @@ html { scroll-padding-top: 64px; }
 }
 .tb-lib:hover { border-color: var(--ink); }
 .in-lib .tb-lib { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+/* máy tính: thanh cao hơn, chữ và nút to hơn */
+@media (min-width: 900px) {
+  html { scroll-padding-top: 84px; }
+  .topbar { height: 72px; padding: 0 28px; }
+  .tb-lang select { font-size: 19px; min-height: 48px; padding: 6px 38px 6px 20px; }
+  .tb-lang::after { right: 17px; width: 8px; height: 8px; }
+  .tb-logo { font-size: 40px; min-width: 80px; min-height: 56px; }
+  .tb-lib { font-size: 19px; min-height: 48px; padding: 6px 22px; }
+  .hero { padding-top: 72px; }
+}
 
 /* =====================================================================
    THƯ VIỆN
    ===================================================================== */
 .library { position: relative; z-index: 1; padding-top: 104px; min-height: 100vh; }
+@media (min-width: 900px) { .library { padding-top: 120px; } }
 .lib-langs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 860px; margin: 0 auto 18px; }
 .lib-lang {
   min-height: 44px; padding: 6px 16px; border-radius: 99px; cursor: pointer;
@@ -569,7 +588,6 @@ html { scroll-padding-top: 64px; }
   .sec { padding: 64px 16px 24px; }
   .sec-head { margin-bottom: 26px; }
   .hero { padding-bottom: 14vh; }
-  .hero-ink { top: 52px; height: calc(70% - 52px); }
   .map { height: 50vh; height: 50svh; min-height: 300px; }
   .map-note { font-size: 13px; gap: 4px 12px; }
   .year-panel { padding: 18px 16px 6px; }
