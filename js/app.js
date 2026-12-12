@@ -50,17 +50,13 @@
   // ===========================================================================
   const heroInk = document.getElementById('hero-ink');
   if (heroInk && window.SumiInk) {
-    window.SumiInk.dropInk(heroInk, {
-      drops: [[0.5, 0.05, 0.3], [0.44, 0.02, 1.9]],
-      color: '#14301F',
-      swirl: 0.75,
-      seed: 7
-    });
+    // Mọi thông số để mặc định của sumi (một giọt ở [0.5, 0.1], swirl 0.6, seed 1); chỉ đổi màu mực.
+    window.SumiInk.dropInk(heroInk, { color: '#14301F' });
     // InkDrop của sumi không có lựa chọn cho mực tan, nó dừng ở khung cuối. Cách sumi tự làm mực biến mất
     // (InkFlick, src/core/flick.ts): mực giữ yên fadeAfter = 1,4 s rồi nhạt dần đều trong FADE = 0,8 s.
-    // Áp đúng như vậy sau khi giọt cuối đã lắng: giọt thứ hai rơi ở giây 1,9 + 4,5 s lắng (DROP_SECONDS).
+    // Áp đúng như vậy sau khi giọt đã lắng: giọt mặc định rơi ở giây 0, lắng sau 4,5 s (DROP_SECONDS).
     // Quan sát cùng vùng nhìn với onceInView của sumi để đếm giờ từ đúng lúc mực bắt đầu rơi.
-    const INK_SETTLE = 1.9 + 4.5, INK_HOLD = 1.4;
+    const INK_SETTLE = 4.5, INK_HOLD = 1.4;
     const inkObs = new IntersectionObserver((entries) => {
       if (!entries.some((en) => en.isIntersecting)) return;
       inkObs.disconnect();
