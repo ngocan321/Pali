@@ -616,3 +616,17 @@ html { scroll-padding-top: 64px; }
   .lib-unit { margin: 0 8px 8px; }
   .lib-coll > summary .lib-cname { font-size: 19px; }
 }
+
+/* =====================================================================
+   Hai nút trên thanh điều hướng (ngôn ngữ, Thư viện): cùng cỡ chữ, cùng chiều cao, cùng bề rộng
+   ===================================================================== */
+.tb-lang select, .tb-lib {
+  box-sizing: border-box; width: 116px; height: 40px; min-height: 0;
+  font-size: 16px; line-height: 1; letter-spacing: .04em;
+}
+.tb-lang select { padding: 0 28px 0 16px; text-align: center; }
+.tb-lib { justify-content: center; padding: 0 10px; letter-spacing: 0; }
+@media (min-width: 900px) {
+  .tb-lang select, .tb-lib { width: 140px; height: 48px; font-size: 19px; }
+  .tb-lang select { padding: 0 34px 0 20px; }
+}

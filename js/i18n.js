@@ -7,9 +7,10 @@
  * Ngôn ngữ nào chưa có bản dịch câu ấy thì hiện bản Anh của Bhikkhu Sujato kèm ghi chú nói rõ điều đó.
  */
 (function () {
+  // [mã, tên đầy đủ, nhãn ngắn trên thanh điều hướng]
   const LANGS = [
-    ['vi', 'Tiếng Việt'], ['en', 'English'], ['de', 'Deutsch'], ['fr', 'Français'],
-    ['hi', 'हिन्दी'], ['th', 'ไทย'], ['km', 'ខ្មែរ']
+    ['vi', 'Tiếng Việt', 'VIE'], ['en', 'English', 'ENG'], ['de', 'Deutsch', 'GER'],
+    ['fr', 'Français', 'FRA'], ['hi', 'हिन्दी', 'HIN'], ['th', 'ไทย', 'THA'], ['km', 'ខ្មែរ', 'KHM']
   ];
   // các ngôn ngữ đã có file dịch đầy đủ; ngôn ngữ chưa xong không hiện trong menu
   const READY = ['vi', 'en', 'de'];
@@ -18,9 +19,19 @@
 
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  let stored = 'vi';
-  try { stored = localStorage.getItem('kt-lang') || 'vi'; } catch (e) { /* trình duyệt chặn lưu trữ: dùng tiếng Việt */ }
-  if (!READY.includes(stored)) stored = 'vi';
+  // Lần đầu vào web: theo ngôn ngữ trình duyệt (navigator.languages, theo thứ tự người dùng xếp).
+  // Trình duyệt dùng tiếng chưa có bản dịch thì hiện tiếng Anh. Đã tự chọn một lần thì nhớ lựa chọn đó.
+  const fromBrowser = () => {
+    const list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
+    for (const tag of list) {
+      const code = String(tag).toLowerCase().split('-')[0];
+      if (READY.includes(code)) return code;
+    }
+    return 'en';
+  };
+  let stored = null;
+  try { stored = localStorage.getItem('kt-lang'); } catch (e) { /* trình duyệt chặn lưu trữ */ }
+  if (!READY.includes(stored)) stored = fromBrowser();
 
   const loaded = {};
   const loadScript = (src) => loaded[src] || (loaded[src] = new Promise((resolve, reject) => {
@@ -99,7 +110,8 @@
       if (pack.title) document.title = pack.title; else if (this.viTitle) document.title = this.viTitle;
     },
 
-    async use(lang) {
+    // remember = false: ngôn ngữ tự lấy theo trình duyệt, không ghi nhớ (người dùng đổi trình duyệt thì web đổi theo)
+    async use(lang, remember = true) {
       if (!READY.includes(lang)) lang = 'vi';
       if (this.viTitle == null) this.viTitle = document.title;
       if (lang !== 'vi') {
@@ -107,7 +119,7 @@
         await loadScript(`data/i18n/${lang}.js`);
       }
       this.lang = lang;
-      try { localStorage.setItem('kt-lang', lang); } catch (e) { /* không lưu được thì thôi */ }
+      if (remember) try { localStorage.setItem('kt-lang', lang); } catch (e) { /* không lưu được thì thôi */ }
       this.applyStatic();
       for (const fn of this.listeners) { try { fn(lang); } catch (e) { console.error(e); } }
     },

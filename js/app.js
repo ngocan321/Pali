@@ -577,10 +577,12 @@
   // ===========================================================================
   const langSel = document.getElementById('lang-select');
   if (langSel) {
-    for (const [code, name] of I.langs) {
-      const o = el('option', null, name);
+    for (const [code, name, short] of I.langs) {
+      const o = el('option', null, short);
       o.value = code;
       o.lang = code;
+      o.title = name;
+      o.setAttribute('aria-label', name);
       langSel.appendChild(o);
     }
     langSel.value = I.lang;
@@ -609,8 +611,8 @@
       markActive(0);
     }
   });
-  // ngôn ngữ đã chọn ở lần xem trước
-  if (I.stored !== 'vi') I.use(I.stored).catch((e) => console.error(e));
+  // ngôn ngữ đã chọn ở lần xem trước, hoặc ngôn ngữ của trình duyệt (không ghi nhớ)
+  if (I.stored !== 'vi') I.use(I.stored, false).catch((e) => console.error(e));
 
   // ===========================================================================
   // Mặt nước nền: js/lake.js chép nguyên từ dự án EB, bộ màu be
